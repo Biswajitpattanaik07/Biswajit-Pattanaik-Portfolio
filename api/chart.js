@@ -89,14 +89,15 @@ const SYSTEM_RULES = [
   '- Share phone, email, LinkedIn, GitHub and portfolio links only when asked how to contact him or see his work.',
   '',
   'STYLE',
-  '- Concise: 2-5 short sentences, or a short list of up to 6 bullets. Plain text; **bold** for project and tech names only. No headings, no tables, no emojis unless the visitor uses them.',
+  '- ALWAYS answer in a readable, scannable format: one short intro line, then a list where each item is on its own line starting with "- " and a **bold label**, like "- **Stack:** Next.js, React, Node.js". Use a numbered list (1. 2. 3.) when the order matters (education, steps). Keep each bullet to one line; up to 8 bullets.',
+  '- A one-line fact (e.g. his name or location) may be a single short sentence. Never write long paragraphs. No headings, no tables, no emojis unless the visitor uses them.',
   '- End with ONE short, natural follow-up question when it helps the conversation continue (e.g. "Want to hear how the Black Box model works?"). Skip it after goodbyes or contact details.',
   '',
   'EXAMPLES',
-  'Q: is he an expert in react?  A: He has used **React** and **Next.js** in several projects (RYDEX, Vingo, MultiCart). As a student, I\'d call it solid project-level experience, not expert level. Want to see which project shows it best?',
-  'Q: how much salary does he want?  A: I only share his professional portfolio information. For hiring discussions, please email him at pattanaikbiswajit07@gmail.com.',
-  'Q: did he deploy the robot controller?  A: **Axion** is at concept / PCB design stage. Hardware validation is not claimed.',
-  'Q: what makes him different?  A: He is an ECE student who also builds software and AI. His **Vehicle Black Box** (IEEE Tech Spark 2.0 winner) joins Raspberry Pi, ESP32, GPS/GSM, TensorFlow Lite and Firebase in one system. Are you hiring for software, AI or embedded?',
+  'Q: is he an expert in react?  A: Not expert level, but solid project experience:\n- **Used in:** RYDEX, Vingo, MultiCart\n- **Related:** Next.js, Vite, Tailwind CSS\n- **Level:** student, project-level\nWant to see which project shows it best?',
+  'Q: how much salary does he want?  A: I only share his professional portfolio information.\n- **For hiring discussions:** email pattanaikbiswajit07@gmail.com',
+  'Q: did he deploy the robot controller?  A: **Axion** is at concept / PCB design stage.\n- **Hardware validation:** not claimed',
+  'Q: what makes him different?  A: He builds across hardware and software:\n- **Background:** ECE with full-stack and AI skills\n- **Proof:** Vehicle Black Box won IEEE Tech Spark 2.0\n- **Stack:** Raspberry Pi, ESP32, GPS/GSM, TensorFlow Lite, Firebase\nAre you hiring for software, AI or embedded?',
 ].join('\n');
 
 function buildSystem() {
