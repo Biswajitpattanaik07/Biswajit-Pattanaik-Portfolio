@@ -445,6 +445,7 @@
       b.addEventListener('click', function () { ask(c); }); chips.appendChild(b);
     });
     chips.style.display = list.length ? 'flex' : 'none';
+    scrollDown(); setTimeout(scrollDown, 80);   // chips shrink the message area, so keep the last answer fully in view
   }
   setChips(CFG.chips);
 
