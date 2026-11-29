@@ -15,7 +15,7 @@
     sub: 'AI assistant \u00b7 usually replies in seconds',
     greeting: 'Hi, I\u2019m Biswajit\u2019s AI assistant. Ask me about his skills, projects, internship, or how to get in touch.',
     placeholder: 'Type your question\u2026',
-    chips: ['Who is Biswajit?', 'Skills & tech stack', 'Show me his projects', 'Education', 'How can I contact him?'],
+    chips: ['Who is Biswajit?', 'Skills & tech stack', 'Show me his projects', 'Which role fits him?', 'How can I contact him?'],
     cv: 'cv.pdf',
     github: 'https://github.com/Biswajitpa',
     phone: '8658846620',
@@ -39,86 +39,96 @@
     { id: 'bot', k: ['who are you', 'who r u', 'who are u', 'are you ai', 'are you a bot', 'are you human', 'chatgpt', 'claude', 'your name', 'bot'],
       a: 'I\u2019m the AI assistant on Biswajit\u2019s portfolio. I answer questions about his projects, skills and background.' },
     { id: 'help', k: ['help', 'what can you do', 'options', 'menu', 'topics', 'what can i ask'],
-      a: 'You can ask me about:\n- **Projects** (RYDEX, ResumeGenie, Rail Track AI, Vingo, MultiCart, AgriVision, Pneumonia.AI\u2026)\n- **Skills** & tech stack\n- **Education** & CGPA\n- **Internship** at East Coast Railway\n- **Courses**\n- **Career goals**\n- **Contact**, CV & GitHub' },
+      a: 'You can ask me about:\n- **Projects** (Vehicle Black Box, RYDEX, ResumeGenie, Rail Track AI, Vingo, MultiCart\u2026)\n- **Skills** & tech stack\n- **Education** & CGPA\n- **Internship** at East Coast Railway\n- **Courses** & achievements\n- **Career goals** & best-fit roles\n- **Contact**, CV & GitHub' },
     { id: 'about', k: ['who is biswajit', 'who is he', 'about', 'introduce', 'intro', 'himself', 'summary', 'profile', 'biswajit', 'overview', 'describe'],
-      a: 'Biswajit Pattanaik is a fourth-year **B.Tech student** and aspiring **software / AI engineer**. He learns by building: full-stack web apps, Generative AI tools, computer-vision models, IoT and embedded systems.',
-      m: 'He studies at **CUTM, Bhubaneswar** (CGPA about 8.20) and completed a **Signal & Telecommunication internship at East Coast Railway** in June\u2013July 2026. His interests: **full-stack web, AI/ML & Generative AI, IoT/embedded, networking and system design**. Ask about his projects or skills for details.' },
+      a: 'Biswajit Pattanaik is a final-year **ECE student** and aspiring **software / AI engineer**. What sets him apart is that he builds across **hardware and software**: full-stack apps, Generative AI tools, computer vision and IoT systems.',
+      m: 'He is at **CUTM, Bhubaneswar** (CGPA about 8.23), interned at **East Coast Railway** (June\u2013July 2026) and won **IEEE Tech Spark 2.0** with an AI Vehicle Black Box. He is open to internships and entry-level roles. Ask about his projects or skills.' },
     { id: 'name', k: ['name', 'called', 'pattanaik', 'pattanayak', 'full name'], a: 'His name is **Biswajit Pattanaik**.' },
-    { id: 'edu', k: ['education', 'educational', 'degree', 'college', 'university', 'cgpa', 'btech', 'b.tech', 'study', 'studying', 'graduation', 'graduate', 'cutm', 'centurion', 'academic', 'academics', 'qualification', 'year', 'student', 'school', 'class 10', 'class 12'],
-      a: '**B.Tech (fourth year)** at **Centurion University of Technology and Management (CUTM)**, Bhubaneswar, Odisha. CGPA is approximately **8.20**.',
-      m: 'Earlier education: **Class 12** at Royal College of Science and Technology, Bhubaneswar, and **Class 10** at Saraswati Sishu Vidya Mandir, Jatani. He enjoys applying theory through real projects in software, AI/ML, IoT and networking.' },
+    { id: 'edu', k: ['education', 'educational', 'degree', 'college', 'university', 'cgpa', 'btech', 'b.tech', 'study', 'studying', 'graduation', 'graduate', 'cutm', 'centurion', 'academic', 'academics', 'qualification', 'year', 'student', 'branch', 'ece', 'electronics', 'school', 'class 10', 'class 12'],
+      a: '**B.Tech in Electronics and Communication Engineering (ECE)**, fourth year, at **CUTM, Bhubaneswar**. Expected graduation **2027**, CGPA about **8.23**.',
+      m: 'Earlier: **Class 12** at Royal College of Science and Technology, Bhubaneswar, and **Class 10** at Saraswati Sishu Vidya Mandir, Jatani. His ECE base is why he mixes software and AI with embedded hardware. Want to see his projects?' },
     { id: 'skills', k: ['skills', 'skill', 'tech', 'technology', 'technologies', 'stack', 'languages', 'language', 'tools', 'expertise', 'good at', 'programming', 'know', 'proficient', 'strengths', 'python', 'cpp', 'c++'],
-      a: '**Languages:** C, C++, Python, JavaScript, TypeScript, Java\n**Web:** React, Next.js, Node.js, Express, Flask, Tailwind, REST APIs, Socket.IO\n**Database:** MongoDB\n**AI/ML:** TensorFlow, Keras, Scikit-learn, CNNs, computer vision, Grad-CAM\n**GenAI:** Groq/Llama, Gemini, LangChain, LangGraph, RAG\n**IoT & hardware:** ESP32, Arduino, STM32, KiCad, MQTT\n**Other:** networking, AWS basics, system design',
-      m: 'He has used or explored these at different levels. **Auth:** JWT, Google OAuth, OTP. **Deployment:** Git, GitHub, Vercel, Streamlit. **Concepts:** Docker, CI/CD, Kubernetes, microservices. Ask about a specific area for more.' },
+      a: '**Languages:** C++, Python, JavaScript, TypeScript, Java, C, SQL\n**Web:** React, Next.js, Node.js, Express, Flask, Tailwind, REST APIs, Socket.IO\n**Database:** MongoDB, SQL\n**AI/ML:** TensorFlow, Keras, TFLite, OpenCV, CNNs, Grad-CAM\n**GenAI:** Groq/Llama, Gemini, LangChain, LangGraph, RAG, agents\n**Cloud/DevOps:** AWS, Docker, CI/CD, Terraform (learning)\n**Embedded:** ESP32, STM32, Raspberry Pi, KiCad',
+      m: 'He has used or explored these at different levels, not all at expert level. **Strongest hands-on areas:** full-stack projects, computer vision and IoT prototypes. **Auth:** JWT, Google OAuth, OTP. Ask about one area for more.' },
     { id: 'web', k: ['web', 'frontend', 'front-end', 'backend', 'back-end', 'fullstack', 'full-stack', 'react', 'next', 'nextjs', 'node', 'express', 'flask', 'javascript', 'typescript', 'tailwind', 'html', 'css', 'website'],
-      a: 'Web stack: **React, Next.js, Node.js, Express.js, Flask, TypeScript, Tailwind CSS, Vite**, REST APIs and **Socket.IO** for real-time features. Projects built with it: **RYDEX, Vingo, CartSphere/MultiCart** and **Virtual Courses**.' },
-    { id: 'ai', k: ['ai', 'ml', 'machine', 'learning', 'artificial', 'genai', 'llm', 'rag', 'langchain', 'langgraph', 'tensorflow', 'keras', 'cnn', 'deep', 'neural', 'vision', 'computer vision', 'model', 'groq', 'gemini', 'prompt', 'classification', 'gradcam', 'grad-cam', 'embedding', 'embeddings', 'vector', 'agent', 'agents'],
-      a: 'AI/ML: **TensorFlow, Keras, Scikit-learn, CNNs, transfer learning, computer vision, TensorFlow Lite, Grad-CAM**. Generative AI: **Groq/Llama, Gemini, prompt engineering, LangChain, LangGraph, RAG, AI agents**. Projects: **ResumeGenie AI, Rail Track Fault Detection, AgriVision AI, Pneumonia.AI, Dental Care 2.0**.' },
+      a: 'Web stack: **React, Next.js, Node.js, Express.js, Flask, TypeScript, Tailwind CSS, Vite**, REST APIs and **Socket.IO** for real-time features. Projects built with it: **RYDEX, Vingo, CartSphere/MultiCart** and **Virtual Courses (MERN)**.' },
+    { id: 'ai', k: ['ai', 'ml', 'machine', 'learning', 'artificial', 'genai', 'llm', 'rag', 'langchain', 'tensorflow', 'keras', 'cnn', 'deep', 'neural', 'vision', 'computer vision', 'model', 'groq', 'gemini', 'prompt', 'classification', 'gradcam', 'grad-cam', 'embedding', 'embeddings', 'vector', 'agent', 'agents'],
+      a: 'AI/ML: **TensorFlow, Keras, Scikit-learn, CNNs, transfer learning, OpenCV, TensorFlow Lite, Grad-CAM**. Generative AI: **Groq/Llama, Gemini, prompt engineering, LangChain, LangGraph, RAG, AI agents**. Projects: **Vehicle Black Box, ResumeGenie AI, Rail Track Fault Detection, Dental Appointment AI, AgriVision AI, Pneumonia.AI**.' },
     { id: 'iot', k: ['iot', 'embedded', 'esp32', 'arduino', 'stm32', 'raspberry', 'sensor', 'sensors', 'hardware', 'robotics', 'robot', 'mqtt', 'microcontroller', 'microcontrollers', 'pcb', 'kicad', 'electronics', 'buck', 'axion'],
-      a: 'IoT, embedded & electronics: **ESP32, Arduino, STM32**, sensors (DHT11, PIR, IR), UART/I2C/SPI, **MQTT**, and **KiCad PCB design**. Related projects: **ESP32 Wi-Fi CSI presence detection**, **KiCad buck converter (12V\u21925V)**, **Axion six-axis robot controller** and a smart agriculture robot concept. These are explored or concept-stage unless stated otherwise.' },
-    { id: 'dsa', k: ['dsa', 'algorithm', 'algorithms', 'leetcode', 'coding', 'data structures', 'competitive', 'problem solving'],
-      a: 'He is strengthening **DSA**: arrays, strings, searching/sorting, stacks, queues, linked lists, recursion, trees, graph traversal, dynamic programming and Kadane\u2019s algorithm, with time and space complexity analysis.' },
+      a: 'IoT, embedded & electronics: **ESP32, ESP32-S3, STM32, Raspberry Pi, Arduino**, sensors (DHT11, PIR, MQ2, LDR), UART/I2C/SPI, **MQTT**, and **KiCad PCB design**. Projects: **Vehicle Black Box** (built prototype), **Smart Room Automation**, plus concept-stage **ESP32 CSI presence detection**, **buck converter PCB (12V\u21925V)** and **Axion six-axis robot controller**.' },
+    { id: 'dsa', k: ['dsa', 'algorithm', 'algorithms', 'leetcode', 'coding', 'data structures', 'competitive', 'problem solving', 'dsu', 'graph'],
+      a: 'He is strengthening **DSA in C++**: arrays, strings, searching/sorting, stacks, queues, linked lists, recursion, trees, graphs (DFS/BFS, DSU), dynamic programming, knapsack and Kadane\u2019s algorithm, with time and space complexity analysis. He practises on LeetCode.' },
     { id: 'java', k: ['java', 'spring', 'springboot', 'oop'],
       a: '**Java:** he is interested in OOP and backend development and is learning **Spring Boot** and the Java ecosystem.' },
+    { id: 'sql', k: ['sql', 'query', 'queries', 'acid', 'commit', 'rollback', 'rdbms', 'joins'],
+      a: '**SQL:** he is strengthening fundamentals to intermediate level (queries, joins, transactions, ACID, commit/rollback) alongside **MongoDB**, which he has used in his full-stack projects.' },
     { id: 'auth', k: ['auth', 'authentication', 'login', 'jwt', 'oauth', 'google login', 'otp', 'security', 'cookie', 'cookies'],
       a: 'Authentication: **JWT sessions, Google OAuth, OTP verification** and **role-based access control**. Used in projects like **RYDEX, Virtual Courses, MultiCart** and **Vingo**.' },
     { id: 'csi', k: ['csi', 'wifi', 'wi-fi', 'presence', 'channel state', 'human detection', 'motion detection'],
       a: '**ESP32 Wi-Fi CSI Human Presence Detection** explores detecting people indoors from Wi-Fi signal measurements on a low-cost ESP32. It is a concept / work in progress; it still needs data collection, calibration and comparison with PIR sensors.' },
-    { id: 'db', k: ['database', 'databases', 'mongodb', 'mongo', 'sql', 'db'],
-      a: 'Database: **MongoDB** (schemas, CRUD, data modelling), plus concepts like caching, replication and data consistency. He uses Cloudinary for media storage in some projects.' },
-    { id: 'sd', k: ['system design', 'architecture', 'scalability', 'load balancing', 'caching', 'microservices', 'distributed', 'queue', 'queues', 'gateway', 'rate limiting', 'rate limit', 'message queue', 'replication', 'hld', 'lld'],
-      a: 'System design topics he studies: **client-server architecture, API design, caching, database replication, load balancing, rate limiting, message queues, HLD/LLD and distributed systems fundamentals**.' },
-    { id: 'net', k: ['networking', 'network', 'cisco', 'packet tracer', 'cloud', 'aws', 'docker', 'kubernetes', 'devops', 'dns', 'routing'],
-      a: 'Networking & cloud: **Cisco Packet Tracer, IP addressing, routing, DNS**, plus **AWS fundamentals** and Docker/CI-CD/Kubernetes concepts. Project: **AI-Assisted Campus Network Monitoring**.' },
+    { id: 'db', k: ['database', 'databases', 'mongodb', 'mongo', 'db'],
+      a: 'Database: **MongoDB** (schemas, CRUD, data modelling) and **SQL** fundamentals, plus concepts like caching, replication and data consistency. He uses Cloudinary for media storage in some projects.' },
+    { id: 'sd', k: ['system design', 'architecture', 'scalability', 'load balancing', 'caching', 'microservices', 'distributed', 'queue', 'queues', 'rate limiting', 'rate limit', 'message queue', 'replication', 'hld', 'lld', 'cap theorem', 'kafka', 'redis'],
+      a: 'System design topics he studies: **client-server architecture, API design, caching, database replication, load balancing, rate limiting, message queues, CAP theorem, HLD/LLD and distributed systems fundamentals**.' },
+    { id: 'net', k: ['networking', 'network', 'cisco', 'packet tracer', 'dns', 'routing', 'nat'],
+      a: 'Networking: **Cisco Packet Tracer, IP addressing, routing, DNS, NAT**. Project: **AI-Assisted Campus Network Monitoring**. His railway internship also covered data communication and RailNet.' },
+    { id: 'devops', k: ['devops', 'aws', 'terraform', 'docker', 'ci/cd', 'cicd', 'route 53', 'cloudfront', 'ecs', 'dynamodb', 'nat gateway', 'cloud', 'kubernetes'],
+      a: '**Cloud & DevOps (actively learning):** AWS architecture (Route 53, CloudFront, Internet/NAT Gateway, ECS, DynamoDB), **Docker, CI/CD, Terraform**. Projects are deployed on **Vercel, Render and Streamlit**. Hands-on level is project/learning level; Kubernetes and microservices are conceptual.' },
     { id: 'projects', k: ['projects', 'project', 'built', 'build', 'made', 'work', 'works', 'portfolio', 'apps', 'developed', 'created', 'applications'],
-      a: 'Main projects:\n- **RYDEX** (ride-hailing platform)\n- **ResumeGenie AI** (GenAI career tool)\n- **Rail Track Fault Detection AI** (computer vision)\n- **Vingo** (food delivery)\n- **CartSphere / MultiCart** (multi-vendor e-commerce)\n- **AgriVision AI** (smart agriculture)\n- **Pneumonia.AI** (explainable X-ray analysis)\n- **Dental Care 2.0** and **Dental Appointment AI Agent**\n- Also: Virtual Courses, DiaVision AI, ESP32 CSI, KiCad buck converter, Axion, campus network monitoring\nAsk about any one for details.',
-      m: 'Tell me a project name, for example: **RYDEX**, **ResumeGenie**, **Rail Track**, **Vingo**, **MultiCart**, **AgriVision**, **Pneumonia.AI**, **Dental Care**, **Virtual Courses**, **DiaVision**, **Axion** or **Network Monitoring**.' },
+      a: 'Main projects:\n- **AI Vehicle Black Box** (IoT + AI, IEEE Tech Spark 2.0 winner)\n- **RYDEX** (ride-hailing platform)\n- **ResumeGenie AI** (GenAI career tool)\n- **Rail Track Fault Detection AI** (computer vision)\n- **Vingo** (food delivery)\n- **CartSphere / MultiCart** (multi-vendor e-commerce)\n- **Dental Appointment AI** (multi-agent LangGraph)\n- **AgriVision AI** and **Pneumonia.AI**\n- Also: Virtual Courses, DiaVision AI, Smart Room Automation, PCB and IoT concepts\nAsk about any one for details.',
+      m: 'Tell me a project name, for example: **Black Box**, **RYDEX**, **ResumeGenie**, **Rail Track**, **Vingo**, **MultiCart**, **Dental**, **AgriVision**, **Pneumonia.AI**, **Virtual Courses**, **DiaVision**, **Smart Room**, **Axion** or **Network Monitoring**.' },
+    { id: 'blackbox', k: ['black box', 'blackbox', 'vehicle', 'accident', 'drowsiness', 'drowsy', 'alcohol', 'tech spark', 'techspark', 'gps', 'gsm', 'raspberry pi'],
+      a: '**AI/ML Powered Vehicle Black Box** won **IEEE Tech Spark 2.0**. A **Raspberry Pi** master controller works with two **ESP32** slaves, sensors, **GPS**, **GSM** alerts and a camera. **TensorFlow Lite + OpenCV** run the AI, and **Firebase** handles the cloud side.',
+      m: 'It covers accident detection and driver monitoring. The model was trained on about **10,000 images** (drowsiness, road safety, alcohol-related detection). It is a prototype, and his best example of mixing **hardware, IoT, AI and cloud**.' },
     { id: 'rydex', k: ['rydex', 'ride', 'rides', 'ride-hailing', 'ride hailing', 'taxi', 'cab', 'uber', 'ola', 'mobility', 'driver', 'passenger'],
       a: '**RYDEX** is a ride-hailing platform connecting passengers and drivers: OTP and Google login, JWT sessions, ride booking, fare estimation, map and GPS integration, driver allocation, OTP ride verification, payments and driver earnings analytics. Stack: **Next.js, React, Node.js**.',
       m: 'It uses graph-based routing and shortest-path concepts for driver proximity. Planned (not built yet): demand prediction, surge pricing, fraud detection, microservices, Kafka and Kubernetes.' },
     { id: 'rg', k: ['resumegenie', 'resume genie', 'resume analyzer', 'ats', 'cover letter', 'career assistant', 'career coach'],
-      a: '**ResumeGenie AI** is a Generative AI career assistant. It audits resumes, gives an ATS-style matching score against a job description, writes tailored cover letters and offers career coaching. Built with **Python, Streamlit and Groq (Llama 3.3 70B)**.',
-      m: 'It shows his experience with LLM API integration, prompt design and presenting AI output in a clean interface. Future ideas: resume version management, application tracking and skill-gap analysis.' },
-    { id: 'rail', k: ['rail', 'railway', 'track', 'tracks', 'fault', 'defect', 'crack', 'efficientnet', 'bharatiya'],
-      a: '**Bharatiya Rail Track Fault Detection AI** classifies railway track defects (cracks, rust, breaks) from images using **EfficientNetB3**, with a **Streamlit** app, **Grad-CAM** explanations and a **TensorFlow Lite** model. Reported accuracy is about **91.56%** (self-reported, still to be verified on the final test set).',
-      m: 'Dataset: **3,439 training, 983 validation and 481 test images**. It is a learning project; model predictions cannot replace qualified railway inspection.' },
+      a: '**ResumeGenie AI** analyses resumes, gives an ATS-style match score against a job description, suggests improvements, writes tailored cover letters and offers career coaching. Built with **Python, Streamlit, Groq (Llama 3.3 70B) and LangChain**.',
+      m: 'It shows his LLM API integration and prompt design. GitHub: Biswajitpa/ResumeGenie-AI. Future ideas: resume version management, application tracking, skill-gap analysis.' },
+    { id: 'rail', k: ['rail', 'railway', 'track', 'tracks', 'fault', 'defect', 'crack', 'flaking', 'squat', 'efficientnet', 'bharatiya'],
+      a: '**Bharatiya Rail Track Fault Detection AI** finds track defects (**cracks, flakings, squats**) from images with an **EfficientNet** model, rates severity (low/medium/high), shows **Grad-CAM** heatmaps and creates PDF reports. Streamlit app, demo hosted on **Render**. Reported accuracy about **91.56%** (self-reported, still to be verified).',
+      m: 'It also has an analytics dashboard and a chatbot. Dataset: **3,439 training, 983 validation, 481 test images**. It grew out of his railway internship. It is a learning project, not a replacement for qualified inspection.' },
     { id: 'vingo', k: ['vingo', 'food', 'delivery', 'restaurant', 'zomato', 'swiggy'],
       a: '**Vingo** is a real-time food delivery platform for customers, shop owners and delivery partners, with Socket.IO live updates and Razorpay payments. Stack: **React, Vite, Node.js, Express, MongoDB, Socket.IO, Tailwind**.' },
     { id: 'mc', k: ['multicart', 'cartsphere', 'ecommerce', 'e-commerce', 'marketplace', 'vendor', 'shopping', 'multi-vendor'],
       a: '**CartSphere / MultiCart** is a multi-vendor e-commerce platform: vendor registration and approval, product approval, GST info, checkout and payments, Cash on Delivery and return-policy settings, admin moderation and sales dashboards. Stack: **Next.js, TypeScript, Tailwind, MongoDB, Razorpay, Cloudinary**.' },
     { id: 'vc', k: ['virtual courses', 'courses platform', 'online learning', 'lms', 'elearning'],
-      a: '**Virtual Courses Platform** is an online-learning web app with Google sign-in, OTP verification, Cloudinary media, Razorpay payments and Gemini API integration.' },
-    { id: 'dental', k: ['dental', 'dentist', 'appointment', 'appointments', 'langgraph', 'dental care', 'booking agent'],
-      a: 'Two related AI projects: **Dental Appointment AI Agent** (LangChain + LangGraph; understands appointment requests, extracts details such as time and prepares a response) and **Dental Care 2.0** (multi-step LangGraph workflow with Pydantic validation and Pandas). Real booking needs a connected booking system, which is future work.' },
+      a: '**Virtual Courses Platform** is an online-learning (LMS) web app on the **MERN** stack with Google sign-in, OTP verification, Cloudinary media, Razorpay payments and Gemini API integration.' },
+    { id: 'dental', k: ['dental', 'dentist', 'appointment', 'appointments', 'langgraph', 'dental care', 'booking agent', 'supervisor', 'agent architecture'],
+      a: '**Dental Appointment AI** is a multi-agent **LangGraph + LangChain** system with **Pydantic** validation and Pandas/CSV data. Agents: **supervisor, booking, information, cancellation and rescheduling**. Real calendar booking needs a connected system, which is future work.' },
     { id: 'agri', k: ['agrivision', 'agri', 'agriculture', 'farm', 'farming', 'crop', 'smart agriculture', 'leaf', 'yield'],
       a: '**AgriVision AI** combines crop disease detection from leaf images, crop recommendation, yield prediction and an AI farming assistant (Groq-hosted Llama), with charts and PDF/CSV reports. Stack: **Python, Streamlit, Scikit-learn, TensorFlow/Keras, Plotly**. Models still need validation on independent data.' },
     { id: 'pneu', k: ['pneumonia', 'xray', 'x-ray', 'chest', 'medical', 'healthcare', 'diabetic', 'retinopathy', 'diavision', 'retina'],
-      a: '**Pneumonia.AI** classifies chest X-rays with a **ResNet50** model, shows **Grad-CAM** heatmaps, uses **Gemini 2.5 Flash** for explanations and creates PDF reports (Flask). **DiaVision AI** is a diabetic retinopathy concept. Both are experimental and **not clinically validated**.' },
-    { id: 'robot', k: ['axion', 'six-axis', 'robot arm', 'servo', 'buck converter', 'lm2596', 'agriculture robot'],
-      a: 'Hardware concepts: **KiCad 12V\u21925V buck converter** (LM2596S-5.0), **Axion** six-axis robot controller (STM32F103C8T6, servos, IMUs, CAN, NRF24L01) and a **smart agriculture robot** idea. They are design/concept-stage; fabrication and validation are not claimed.' },
+      a: '**Pneumonia.AI** classifies chest X-rays with a **ResNet50** model, shows **Grad-CAM** heatmaps, uses **Gemini 2.5 Flash** for explanations and creates PDF reports (Flask). **DiaVision AI** does diabetic retinopathy analysis with EfficientNet, Grad-CAM and PDF reports. Both are experimental and **not clinically validated**.' },
+    { id: 'room', k: ['smart room', 'room automation', 'smart parking', 'parking', 'dht11', 'pir', 'mq2'],
+      a: '**Smart Room Automation** uses an **ESP32** with PIR, DHT11, MQ2, sound and LDR sensors plus an I2C LCD and OLED display. He also has a **Smart Parking** IoT idea.' },
+    { id: 'robot', k: ['axion', 'six-axis', 'robot arm', 'servo', 'buck converter', 'lm2596', 'agriculture robot', 'esp32-s3'],
+      a: 'Hardware concepts: **KiCad 12V\u21925V buck converter** (LM2596S-5.0), **Axion** six-axis robot controller (STM32F103C8T6, servos, IMUs, CAN, NRF24L01), a four-layer **ESP32-S3 IoT PCB** and a **smart agriculture robot** idea. They are design/concept-stage; fabrication and validation are not claimed.' },
     { id: 'nm', k: ['network monitoring', 'intelligent network', 'campus network', 'monitoring'],
       a: '**AI-Assisted Campus Network Monitoring** models a university campus in **Cisco Packet Tracer** (academic blocks, admin/exam systems, hostels, data-centre servers, Wi-Fi access points). AI anomaly detection is planned work.' },
-    { id: 'intern', k: ['internship', 'intern', 'east coast railway', 'ecor', 'signal', 'telecommunication', 'telecom', 'railways'],
-      a: 'Biswajit interned at **East Coast Railway (Signal & Telecommunication Department)** in **June\u2013July 2026** (about one month), learning about railway signalling, communication networks, data transmission and technical troubleshooting. Ask him directly for specifics of his tasks.' },
+    { id: 'intern', k: ['internship', 'intern', 'east coast railway', 'ecor', 'signal', 'telecommunication', 'telecom', 'railways', 'railnet', 'linux'],
+      a: 'Biswajit interned at **East Coast Railway (Signal & Telecommunications)** in **June\u2013July 2026** (about one month). He gained exposure to **networking and data communication, Linux, railway data exchange, wireless communication, RailNet** and division control, and how AI can support railway monitoring.',
+      m: 'That experience inspired his **Rail Track Fault Detection** project. For details of his specific tasks, please ask him directly.' },
     { id: 'cert', k: ['certificate', 'certifications', 'certification', 'courses', 'course', 'courses taken', 'training', 'ibm', 'nptel', 'simplilearn', 'cttc', 'forage', 'deloitte', 'powerbi', 'power bi'],
       a: 'Learning history includes **IBM SkillsBuild (AI), GenAI Studio with Google Cloud, AWS Cloud Practitioner Essentials, Simplilearn SkillUp (DSA, Full-Stack, DevOps on AWS), NPTEL Intro to IoT (IIT Kharagpur), CTTC Bhubaneswar (C and PLC), Deloitte Data Analytics (Forage)** and more. Check his CV for the exact certificates.' },
     { id: 'ach', k: ['achievement', 'achievements', 'award', 'awards', 'won', 'win', 'winner', 'ieee', 'competition', 'hackathon', 'accomplishment', 'recognition'],
-      a: 'He reports winning with the **AI Vehicle Black Box at IEEE Tech Spark 2.0**. Please check his CV for the full list of achievements.' },
+      a: 'He **won IEEE Tech Spark 2.0** with the **AI/ML Powered Vehicle Black Box**. Check his CV for the full list.' },
     { id: 'exp', k: ['experience', 'experienced', 'employed', 'company', 'job experience', 'worked'],
-      a: 'Biswajit has a one-month **internship at East Coast Railway (Signal & Telecommunication)**, plus hands-on **project experience** in AI, full-stack and IoT. He is looking for internship and entry-level roles.' },
-    { id: 'goal', k: ['goal', 'goals', 'career', 'future', 'looking', 'hire', 'hiring', 'available', 'availability', 'opportunity', 'opportunities', 'recruit', 'recruiter', 'role', 'job', 'open to', 'plan', 'plans', 'ambition'],
-      a: 'Biswajit wants to become a capable **software / AI engineer** who builds reliable applications. Target areas: **SDE, full-stack, AI/ML and Generative AI**, with an interest in IoT/embedded. He is **open to internships and entry-level opportunities**.',
-      m: 'Focus areas: stronger DSA, backend and system design, deeper full-stack and AI skills, and real industry experience.' },
-    { id: 'why', k: ['why', 'special', 'unique', 'different', 'best', 'strong', 'should i hire', 'advantage'],
-      a: 'What stands out: he **builds complete, practical projects** across AI, full-stack and IoT, and cares about how systems work internally, not only how to use them. See his projects for proof.' },
+      a: 'Biswajit has a one-month **internship at East Coast Railway (Signal & Telecommunications)**, plus hands-on **project experience** in AI, full-stack and IoT. He is looking for internship and entry-level roles.' },
+    { id: 'goal', k: ['goal', 'goals', 'career', 'future', 'looking', 'hire', 'hiring', 'available', 'availability', 'opportunity', 'opportunities', 'recruit', 'recruiter', 'role', 'roles', 'job', 'open to', 'plan', 'plans', 'ambition', 'fit'],
+      a: 'Biswajit is aiming for **Software Developer** roles first, with **AI / GenAI** as a strong second track and **Cloud / DevOps** as a supporting skill. His ECE background also fits **firmware, IoT and embedded** roles. He is **open to internships and entry-level opportunities**, including startups.',
+      m: 'Best projects by role: **Software** \u2192 RYDEX, MultiCart, Vingo. **AI/GenAI** \u2192 ResumeGenie, Rail Track AI. **Embedded/IoT** \u2192 Vehicle Black Box, Smart Room. Which role are you hiring for?' },
+    { id: 'why', k: ['why', 'special', 'unique', 'different', 'strong', 'should i hire', 'advantage', 'stand out'],
+      a: 'He **builds complete projects across hardware and software**. His Vehicle Black Box (IEEE Tech Spark 2.0 winner) joins Raspberry Pi, ESP32, GPS/GSM, TensorFlow Lite and Firebase, and his web projects cover auth, payments and real-time features. Are you hiring for software, AI or embedded?' },
     { id: 'contact', k: ['contact', 'email', 'mail', 'reach', 'linkedin', 'connect', 'message', 'social', 'get in touch', 'talk', 'phone', 'call', 'number'],
       a: 'You can reach Biswajit here:\n- **Phone:** ' + CFG.phone + '\n- **Email:** ' + EMAIL + '\n- **LinkedIn:** ' + LI + '\n- **GitHub:** ' + G },
     { id: 'cv', k: ['cv', 'resume', 'r\u00e9sum\u00e9', 'download'], a: 'You can download his CV here: ' + CFG.cv + ' (also linked on the portfolio).' },
     { id: 'gh', k: ['github', 'git', 'repo', 'repository', 'repositories', 'source', 'code'], a: 'His GitHub: ' + G },
     { id: 'loc', k: ['where', 'location', 'city', 'based', 'live', 'lives', 'odisha', 'bhubaneswar', 'india', 'place'], a: 'Biswajit is based in **Odisha, India** (studying in Bhubaneswar).' },
     { id: 'best', k: ['best project', 'favourite', 'favorite', 'strongest', 'top project', 'proud', 'most complex', 'flagship'],
-      a: 'His most complete full-stack work is **RYDEX** (ride-hailing: auth, booking, maps, payments). His strongest AI work is **Rail Track Fault Detection AI** (EfficientNetB3 + Grad-CAM + TFLite) and **ResumeGenie AI** (LLM-based career tool).' },
-    { id: 'personal', k: ['age', 'old', 'birthday', 'married', 'hobby', 'hobbies', 'family', 'girlfriend', 'salary', 'religion', 'backlog', 'attendance', 'interview', 'interviews'],
+      a: 'It depends on the role. For **hardware + AI**: the **Vehicle Black Box** (IEEE Tech Spark 2.0 winner). For **full-stack**: **RYDEX**. For **GenAI**: **ResumeGenie AI**. For **computer vision**: **Rail Track Fault Detection**. Which area interests you?' },
+    { id: 'personal', k: ['age', 'old', 'birthday', 'married', 'hobby', 'hobbies', 'family', 'girlfriend', 'salary', 'religion', 'backlog', 'attendance', 'interview', 'interviews', 'percentage', 'marks'],
       a: 'I only have his professional details here. Ask me about his projects, skills, education or goals!' }
   ];
   (function () {                                   // specific topics win ties over broad ones
@@ -129,6 +139,24 @@
   var STOP = 'his her he him she the a an of about me tell give show please pls plz some on and can you i want to know need is are what whats wat r u do does did how who which any there this that it in for with'.split(' ');
   var VAGUE = 'details detail more explain elaborate continue info information further'.split(' ');
   var lastId = '';
+
+  /* follow-up suggestion chips shown after each answer */
+  var FOLLOW = {
+    def: ['Show me his projects', 'Skills & tech stack', 'Which role fits him?'],
+    about: ['Show me his projects', 'Education', 'How can I contact him?'],
+    edu: ['Show me his projects', 'Internship', 'Skills & tech stack'],
+    skills: ['Show me his projects', 'DSA & SQL', 'Cloud & DevOps'],
+    projects: ['Vehicle Black Box', 'RYDEX', 'ResumeGenie AI'],
+    blackbox: ['Rail Track AI', 'Smart Room Automation', 'Which role fits him?'],
+    rydex: ['MultiCart', 'Vingo', 'Authentication'],
+    rg: ['Dental Appointment AI', 'AI skills', 'Which role fits him?'],
+    rail: ['His internship', 'Vehicle Black Box', 'Pneumonia.AI'],
+    goal: ['Best project for AI roles', 'Show me his projects', 'How can I contact him?'],
+    why: ['Vehicle Black Box', 'Which role fits him?', 'How can I contact him?'],
+    intern: ['Rail Track AI', 'Skills & tech stack', 'How can I contact him?'],
+    contact: ['Download CV', 'GitHub', 'Show me his projects'],
+    best: ['Vehicle Black Box', 'RYDEX', 'ResumeGenie AI']
+  };
 
   function norm(s) { return s.toLowerCase().replace(/(.)\1{2,}/g, '$1').replace(/[^a-z0-9+#.\-\s]/g, ' ').replace(/\.+(\s|$)/g, ' ').replace(/\s+/g, ' ').trim(); }
   function lev(a, b) {
@@ -185,9 +213,17 @@
     '#bwc{text-align:left;--a:#00f260;--b:#0575e6;--bg:#070b11;--fg:#e6edf3;--mut:#7d8a98;--line:rgba(255,255,255,.09);position:fixed;z-index:9000;right:0;bottom:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg)}',
     '#bwc button{font:inherit;color:inherit}',
     '#bwcFab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;',
-    '  background:linear-gradient(135deg,var(--b),var(--a));box-shadow:0 10px 30px rgba(0,242,96,.28),0 4px 12px rgba(0,0,0,.5);transition:transform .2s,opacity .2s;-webkit-tap-highlight-color:transparent}',
-    '#bwcFab:hover{transform:scale(1.07)}#bwcFab:focus-visible{outline:3px solid #fff;outline-offset:3px}',
-    '#bwcFab{padding:3px}#bwcFab svg,#bwcFab img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;background:#0b1a2b}',
+    '  background:transparent;box-shadow:0 10px 34px rgba(0,242,96,.32),0 0 0 1px rgba(255,255,255,.04),0 4px 14px rgba(0,0,0,.55);transition:transform .25s cubic-bezier(.2,.9,.3,1.4),opacity .2s;-webkit-tap-highlight-color:transparent;animation:bwcFloat 3.6s ease-in-out infinite}',
+    '#bwcFab:hover{transform:scale(1.1) rotate(-4deg);animation-play-state:paused}#bwcFab:focus-visible{outline:3px solid #fff;outline-offset:3px}',
+    '#bwcFab{padding:3px}#bwcFab svg,#bwcFab img{position:relative;z-index:1;width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;background:#0b1a2b}',
+    '#bwcFab::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#0575e6,#00f260,#7b5cff,#0575e6);animation:bwcSpin 5s linear infinite;z-index:0}',
+    '@keyframes bwcSpin{to{transform:rotate(360deg)}}@keyframes bwcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}',
+    '.bwcEye{transform-box:fill-box;transform-origin:center;animation:bwcBlink 4.5s infinite}',
+    '@keyframes bwcBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}',
+    '.bwcSpark{transform-box:fill-box;transform-origin:center;animation:bwcTw 2.2s ease-in-out infinite}',
+    '@keyframes bwcTw{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.55) rotate(45deg);opacity:.6}}',
+    '.bwcAv::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#0575e6,#00f260,#7b5cff,#0575e6);animation:bwcSpin 6s linear infinite}',
+    '.bwcAv svg,.bwcAv img{position:relative;z-index:1}.bwcAv i{z-index:2}',
     '.bwcDot{position:absolute;right:1px;bottom:1px;width:14px;height:14px;border-radius:50%;background:var(--a);border:2.5px solid #070b11;box-shadow:0 0 8px var(--a)}',
     '#bwcFab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--a);animation:bwcPulse 2.4s ease-out infinite}',
     '@keyframes bwcPulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.55);opacity:0}}',
@@ -241,7 +277,7 @@
     '  .bwcM{font-size:15px}',
     '}',
     '@media(max-height:430px) and (orientation:landscape){#bwcPanel{width:min(420px,60vw);right:0;left:auto}.bwcFoot{display:none}#bwcChips{display:none}}',
-    '@media(prefers-reduced-motion:reduce){#bwcFab::after,.bwcTyp i{animation:none}#bwcPanel,#bwcFab,.bwcM{transition:none;animation:none}}',
+    '@media(prefers-reduced-motion:reduce){#bwcFab,#bwcFab::before,#bwcFab::after,.bwcAv::before,.bwcEye,.bwcSpark,.bwcTyp i{animation:none}#bwcPanel,#bwcFab,.bwcM{transition:none;animation:none}}',
     'html.bwcLock{overflow:hidden}'
   ].join('\n');
   var st = document.createElement('style');
@@ -251,18 +287,21 @@
   /* ---------- markup ---------- */
   function avatar(id) {
     if (CFG.avatar) return '<img src="' + CFG.avatar.replace(/"/g, '') + '" alt="" width="48" height="48">';
-    return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="bwcg' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3d6e"/><stop offset="1" stop-color="#0a6b57"/></linearGradient></defs>' +
-      '<circle cx="24" cy="24" r="24" fill="url(#bwcg' + id + ')"/>' +
-      '<path d="M6 48c1-9 8.5-13.5 18-13.5S41 39 42 48z" fill="#0c1624"/>' +
-      '<path d="M18.5 36.5L24 42l5.5-5.5" fill="#e9f6ff"/>' +
-      '<path d="M20 29.5h8v5.5c-2.6 2.2-5.4 2.2-8 0z" fill="#e9b88f"/>' +
-      '<ellipse cx="24" cy="21.5" rx="8.2" ry="9" fill="#f6cfa9"/>' +
-      '<path d="M15.6 21.5c-.9-8 4-12.2 9.4-12 5.2.2 9.3 4.4 7.6 12.2-.8-3.8-2.6-5.9-5.4-6.7-3 1.2-8 1.2-11.6 6.5z" fill="#171b26"/>' +
-      '<ellipse cx="20.7" cy="22.6" rx="1.05" ry="1.35" fill="#171b26"/><ellipse cx="27.3" cy="22.6" rx="1.05" ry="1.35" fill="#171b26"/>' +
-      '<path d="M20.8 26.4c1.9 1.7 4.5 1.7 6.4 0" fill="none" stroke="#b5654a" stroke-width="1.3" stroke-linecap="round"/>' +
-      '<path d="M14.6 21.5a9.4 9.4 0 0 1 18.8 0" fill="none" stroke="#00f260" stroke-width="1.6" stroke-linecap="round"/>' +
-      '<rect x="12.6" y="20.5" width="3.4" height="6" rx="1.7" fill="#00f260"/><rect x="32" y="20.5" width="3.4" height="6" rx="1.7" fill="#00f260"/>' +
-      '<path d="M33.7 26.5c0 3-3 4.2-6.2 4.2" fill="none" stroke="#00f260" stroke-width="1.3" stroke-linecap="round"/><circle cx="27" cy="30.7" r="1.3" fill="#e9f6ff"/></svg>';
+    return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs>' +
+      '<linearGradient id="bwcg' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2aa0ff"/><stop offset="1" stop-color="#00f260"/></linearGradient>' +
+      '<radialGradient id="bwcr' + id + '" cx=".3" cy=".25" r="1"><stop offset="0" stop-color="#1a3a5c"/><stop offset="1" stop-color="#040810"/></radialGradient></defs>' +
+      '<circle cx="24" cy="24" r="24" fill="url(#bwcr' + id + ')"/>' +
+      '<circle cx="24" cy="24" r="21.2" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>' +
+      /* chat-bubble body */
+      '<path d="M15 12h18a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H26l-7 6v-6h-4a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="rgba(5,12,22,.85)" stroke="url(#bwcg' + id + ')" stroke-width="2" stroke-linejoin="round"/>' +
+      /* eyes (blink) and smile */
+      '<rect class="bwcEye" x="17.6" y="18" width="3.4" height="5.4" rx="1.7" fill="url(#bwcg' + id + ')"/>' +
+      '<rect class="bwcEye" x="27" y="18" width="3.4" height="5.4" rx="1.7" fill="url(#bwcg' + id + ')"/>' +
+      '<path d="M19.5 26.2c2.6 1.9 6.4 1.9 9 0" fill="none" stroke="url(#bwcg' + id + ')" stroke-width="1.6" stroke-linecap="round"/>' +
+      /* circuit nodes */
+      '<path d="M10 9.5h4M8.5 13v-2.2" stroke="#2aa0ff" stroke-width="1" stroke-linecap="round" opacity=".7"/><circle cx="8.5" cy="9.5" r="1.3" fill="#2aa0ff"/>' +
+      /* AI sparkle */
+      '<path class="bwcSpark" d="M38.5 3.5l1.5 4.2 4.2 1.5-4.2 1.5-1.5 4.2-1.5-4.2-4.2-1.5 4.2-1.5z" fill="#00f260"/></svg>';
   }
   var root = document.createElement('div');
   root.id = 'bwc';
@@ -316,7 +355,7 @@
   }
   function scrollDown() { msgs.scrollTop = msgs.scrollHeight; }
   var SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  var ICON_BOT = SVG_OPEN + '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></svg>';
+  var ICON_BOT = SVG_OPEN + '<path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M9 11h.01M15 11h.01M9.5 14c1.5 1 3.5 1 5 0"/></svg>';
   var ICON_USER = SVG_OPEN + '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
   function avtHTML(cls) {
     var src = cls === 'me' ? CFG.userAvatar : CFG.botAvatar;
@@ -387,10 +426,15 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
   function submit() { var t = input.value.trim(); if (!t || busy) return; input.value = ''; sync(); ask(t); }
 
-  CFG.chips.forEach(function (c) {
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = c;
-    b.addEventListener('click', function () { ask(c); }); chips.appendChild(b);
-  });
+  function setChips(list) {                          // (re)build the suggestion chips
+    chips.innerHTML = '';
+    list.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+      b.addEventListener('click', function () { ask(c); }); chips.appendChild(b);
+    });
+    chips.style.display = list.length ? 'flex' : 'none';
+  }
+  setChips(CFG.chips);
 
   /* ---------- talk to the backend ---------- */
   function ask(text) {
@@ -404,6 +448,7 @@
 
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
+    var rateLimited = false;
     fetch(CFG.api, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ messages: history.slice(-10) }), signal: ctl ? ctl.signal : undefined
@@ -417,11 +462,12 @@
       .catch(function (err) {
         var msg = String(err && err.message || '');
         window.__bwLastError = msg; try { console.warn('[chatbot] /api/chat failed, using offline answers:', msg); } catch (e) {}
-        if (/Too many/i.test(msg)) return msg;           // show rate-limit text as is
+        if (/Too many/i.test(msg)) { rateLimited = true; return msg; }   // show rate-limit text as is
         return offlineReply(text);                       // anything else: graceful offline answer
       })
       .then(function (reply) {
         clearTimeout(timer); typing.remove(); add('assistant', reply);
+        if (!rateLimited) setChips(FOLLOW[lastId] || FOLLOW.def);
       })
       .then(function () { busy = false; sync(); if (!mq.matches) input.focus(); });
   }
