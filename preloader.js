@@ -14,7 +14,7 @@
   /* ------------------------------ CSS ------------------------------ */
   var css = `
   html.pl-lock, html.pl-lock body { overflow: hidden !important; }
-  html body #preloader.pl {
+  html:root #preloader.pl {
     position: fixed; inset: 0; z-index: 99999; overflow: hidden;
     background: transparent !important; color: #f3f4f6;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
