@@ -121,15 +121,17 @@
       m: 'Best projects by role: **Software** \u2192 RYDEX, MultiCart, Vingo. **AI/GenAI** \u2192 ResumeGenie, Rail Track AI. **Embedded/IoT** \u2192 Vehicle Black Box, Smart Room. Which role are you hiring for?' },
     { id: 'why', k: ['why', 'special', 'unique', 'different', 'strong', 'should i hire', 'advantage', 'stand out'],
       a: 'He **builds complete projects across hardware and software**. His Vehicle Black Box (IEEE Tech Spark 2.0 winner) joins Raspberry Pi, ESP32, GPS/GSM, TensorFlow Lite and Firebase, and his web projects cover auth, payments and real-time features. Are you hiring for software, AI or embedded?' },
-    { id: 'contact', k: ['contact', 'email', 'mail', 'reach', 'linkedin', 'connect', 'message', 'social', 'get in touch', 'talk', 'phone', 'call', 'number'],
+    { id: 'contact', k: ['contact', 'email', 'mail', 'reach', 'linkedin', 'connect', 'message', 'social', 'get in touch', 'talk', 'phone', 'call', 'phone number', 'mobile', 'whatsapp', 'contact number'],
       a: 'You can reach Biswajit here:\n- **Phone:** ' + CFG.phone + '\n- **Email:** ' + EMAIL + '\n- **LinkedIn:** ' + LI + '\n- **GitHub:** ' + G },
     { id: 'cv', k: ['cv', 'resume', 'r\u00e9sum\u00e9', 'download'], a: 'You can download his CV here: ' + CFG.cv + ' (also linked on the portfolio).' },
     { id: 'gh', k: ['github', 'git', 'repo', 'repository', 'repositories', 'source', 'code'], a: 'His GitHub: ' + G },
     { id: 'loc', k: ['where', 'location', 'city', 'based', 'live', 'lives', 'odisha', 'bhubaneswar', 'india', 'place'], a: 'Biswajit is based in **Odisha, India** (studying in Bhubaneswar).' },
     { id: 'best', k: ['best project', 'favourite', 'favorite', 'strongest', 'top project', 'proud', 'most complex', 'flagship'],
       a: 'It depends on the role. For **hardware + AI**: the **Vehicle Black Box** (IEEE Tech Spark 2.0 winner). For **full-stack**: **RYDEX**. For **GenAI**: **ResumeGenie AI**. For **computer vision**: **Rail Track Fault Detection**. Which area interests you?' },
-    { id: 'personal', k: ['age', 'old', 'birthday', 'married', 'hobby', 'hobbies', 'family', 'girlfriend', 'salary', 'religion', 'backlog', 'attendance', 'interview', 'interviews', 'percentage', 'marks'],
-      a: 'I only have his professional details here. Ask me about his projects, skills, education or goals!' }
+    { id: 'regno', k: ['registration', 'registration number', 'regd', 'reg no', 'regd no', 'roll number', 'roll no', 'enrollment', 'enrolment', 'student id', 'university id'],
+      a: 'His CUTM university **registration number** is **230301130003**.' },
+    { id: 'personal', k: ['age', 'old', 'birthday', 'married', 'hobby', 'hobbies', 'family', 'girlfriend', 'salary', 'religion', 'backlog', 'attendance', 'interview', 'interviews', 'percentage', 'marks', 'aadhaar', 'aadhar', 'pan card', 'passport', 'address', 'home address'],
+      a: 'I only share his professional portfolio details, so I can\u2019t help with personal or ID information like that. Ask me about his projects, skills, education or goals, or email him for anything else.' }
   ];
   (function () {                                   // specific topics win ties over broad ones
     var broad = { about: 1, edu: 1, skills: 1, projects: 1, goal: 1, why: 1, exp: 1 };
