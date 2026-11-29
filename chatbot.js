@@ -40,7 +40,7 @@
       a: 'I\u2019m the AI assistant on Biswajit\u2019s portfolio. I answer questions about his projects, skills and background.' },
     { id: 'help', k: ['help', 'what can you do', 'options', 'menu', 'topics', 'what can i ask'],
       a: 'You can ask me about:\n- **Projects** (Vehicle Black Box, RYDEX, ResumeGenie, Rail Track AI, Vingo, MultiCart\u2026)\n- **Skills** & tech stack\n- **Education** & CGPA\n- **Internship** at East Coast Railway\n- **Courses** & achievements\n- **Career goals** & best-fit roles\n- **Contact**, CV & GitHub' },
-    { id: 'about', k: ['who is biswajit', 'who is he', 'about', 'introduce', 'intro', 'himself', 'summary', 'profile', 'biswajit', 'overview', 'describe'],
+    { id: 'about', k: ['background', 'bio', 'biography', 'story', 'journey', 'about him', 'about biswajit', 'tell me about him', 'know about him', 'who is biswajit', 'who is he', 'about', 'introduce', 'intro', 'himself', 'summary', 'profile', 'biswajit', 'overview', 'describe'],
       a: 'Biswajit Pattanaik is a final-year **ECE student** and aspiring **software / AI engineer**. What sets him apart is that he builds across **hardware and software**: full-stack apps, Generative AI tools, computer vision and IoT systems.',
       m: 'He is at **CUTM, Bhubaneswar** (CGPA about 8.23), interned at **East Coast Railway** (June\u2013July 2026) and won **IEEE Tech Spark 2.0** with an AI Vehicle Black Box. He is open to internships and entry-level roles. Ask about his projects or skills.' },
     { id: 'name', k: ['his name', 'full name', 'what is his name', 'whats his name', 'name of biswajit', 'called', 'pattanaik', 'pattanayak'], a: 'His name is **Biswajit Pattanaik**.' },
