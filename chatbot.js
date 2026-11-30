@@ -56,7 +56,7 @@
       m: "Good to know:\n- **Level:** a mix of hands-on, studied and explored, not all expert level\n- **Strongest hands-on:** full-stack projects, computer vision, IoT prototypes\n- **Auth:** JWT, Google OAuth, OTP\nAsk about one area for more." },
     { id: "web", k: ["web","frontend","front-end","backend","back-end","fullstack","full-stack","react","next","nextjs","node","express","flask","javascript","typescript","tailwind","html","css","website"],
       a: "His web stack:\n- **Frontend:** React, Next.js, Vite, TypeScript, Tailwind CSS\n- **Backend:** Node.js, Express.js, Flask, REST APIs\n- **Real-time:** Socket.IO\n- **Projects:** RYDEX, Vingo, CartSphere/MultiCart, Virtual Courses (MERN)" },
-    { id: "ai", k: ["ai skills", "ai work", "ai projects", "ai and ml", "ai","ml","machine","learning","artificial","genai","llm","rag","langchain","tensorflow","keras","cnn","deep","neural","vision","computer vision","model","groq","gemini","prompt","classification","gradcam","grad-cam","embedding","embeddings","vector","agent","agents"],
+    { id: "ai", k: ["ai skills","ai work","ai projects","ai and ml","ai","ml","machine","learning","artificial","genai","llm","rag","langchain","tensorflow","keras","cnn","deep","neural","vision","computer vision","model","groq","gemini","prompt","classification","gradcam","grad-cam","embedding","embeddings","vector","agent","agents"],
       a: "His AI work:\n- **AI/ML:** TensorFlow, Keras, Scikit-learn, CNNs, transfer learning, OpenCV, TFLite, Grad-CAM\n- **Generative AI:** Groq/Llama, Gemini, prompt engineering, LangChain, LangGraph, RAG, AI agents\n- **Projects:** Vehicle Black Box, ResumeGenie AI, Rail Track Fault Detection, Dental Appointment AI, AgriVision AI, Pneumonia.AI" },
     { id: "iot", k: ["iot","embedded","esp32","arduino","stm32","raspberry","sensor","sensors","hardware","robotics","robot","mqtt","microcontroller","microcontrollers","pcb","kicad","electronics","buck","axion"],
       a: "IoT, embedded and electronics:\n- **Boards:** ESP32, ESP32-S3, STM32, Raspberry Pi, Arduino\n- **Sensors:** DHT11, PIR, MQ2, LDR\n- **Protocols:** UART, I2C, SPI, MQTT\n- **PCB design:** KiCad\n- **Built prototypes:** Vehicle Black Box, Smart Room Automation\n- **Concept stage:** ESP32 CSI presence detection, buck converter PCB, Axion robot controller" },
@@ -78,6 +78,12 @@
       a: "Networking:\n- **Tools:** Cisco Packet Tracer\n- **Topics:** IP addressing, routing, DNS, NAT\n- **Project:** AI-Assisted Campus Network Monitoring\n- **Internship:** data communication and RailNet exposure" },
     { id: "devops", k: ["devops","aws","terraform","docker","ci/cd","cicd","route 53","cloudfront","ecs","dynamodb","nat gateway","cloud","kubernetes"],
       a: "Cloud and DevOps (actively learning):\n- **AWS:** Route 53, CloudFront, Internet/NAT Gateway, ECS, DynamoDB\n- **Tools:** Docker, CI/CD, Terraform\n- **Deployed on:** Vercel, Render, Streamlit\n- **Level:** project/learning level; Kubernetes and microservices are conceptual" },
+    { id: "ai_projects", k: ["ai project","ai projects","all ai project","all ai projects","ai ml projects","ai and ml projects","ml projects","genai projects","machine learning projects","ai based projects"],
+      a: "His AI / ML projects:\n- **Vehicle Black Box:** TensorFlow Lite + OpenCV for driver and accident monitoring (IEEE Tech Spark 2.0 winner)\n- **ResumeGenie AI:** GenAI resume analysis, ATS score, cover letters (Groq, Llama 3.3 70B)\n- **Rail Track Fault Detection AI:** EfficientNet defect detection with Grad-CAM\n- **Dental Appointment AI:** multi-agent LangGraph system\n- **AgriVision AI:** crop disease detection, crop recommendation, yield prediction\n- **Pneumonia.AI** and **DiaVision AI:** explainable medical imaging (experimental, not clinically validated)\nTell me a project name for details." },
+    { id: "fullstack_projects", k: ["fullstack project","fullstack projects","full-stack project","full-stack projects","full stack project","full stack projects","web project","web projects","mern projects","website projects","web app projects"],
+      a: "His full-stack projects:\n- **RYDEX:** ride-hailing platform (Next.js, React, Node.js)\n- **Vingo:** real-time food delivery (React, Node.js, MongoDB, Socket.IO)\n- **CartSphere / MultiCart:** multi-vendor e-commerce (Next.js, TypeScript, MongoDB)\n- **Virtual Courses:** online learning platform (MERN)\n- **Common features:** JWT, OTP or Google login, and Razorpay payments in several\nTell me a project name for details." },
+    { id: "iot_projects", k: ["iot project","iot projects","embedded project","embedded projects","hardware project","hardware projects","electronics projects"],
+      a: "His IoT and embedded projects:\n- **Vehicle Black Box:** Raspberry Pi + two ESP32, GPS, GSM (built prototype)\n- **Smart Room Automation:** ESP32 with PIR, DHT11, MQ2, LDR sensors\n- **Concept stage:** ESP32 Wi-Fi CSI presence detection, KiCad buck converter PCB, Axion robot controller, ESP32-S3 IoT PCB\nTell me a project name for details." },
     { id: "projects", k: ["projects","project","built","build","made","work","works","portfolio","apps","developed","created","applications"],
       a: "His main projects:\n- **AI Vehicle Black Box:** IoT + AI, IEEE Tech Spark 2.0 winner\n- **RYDEX:** ride-hailing platform\n- **ResumeGenie AI:** GenAI career tool\n- **Rail Track Fault Detection AI:** computer vision\n- **Vingo:** food delivery\n- **CartSphere / MultiCart:** multi-vendor e-commerce\n- **Dental Appointment AI:** multi-agent LangGraph\n- **AgriVision AI** and **Pneumonia.AI**\n- **Also:** Virtual Courses, DiaVision AI, Smart Room Automation, PCB and IoT concepts\nAsk about any one for details.",
       m: "Tell me a project name:\n- **Black Box**, **RYDEX**, **ResumeGenie**, **Rail Track**\n- **Vingo**, **MultiCart**, **Dental**, **AgriVision**\n- **Pneumonia.AI**, **Virtual Courses**, **DiaVision**\n- **Smart Room**, **Axion**, **Network Monitoring**" },
@@ -148,6 +154,7 @@
   ];
 
 
+
   (function () {                                   // specific topics win ties over broad ones
     var broad = { about: 1, edu: 1, skills: 1, projects: 1, goal: 1, why: 1, exp: 1 };
     KB = KB.filter(function (e) { return !broad[e.id]; }).concat(KB.filter(function (e) { return broad[e.id]; }));
@@ -172,6 +179,9 @@
     why: ['Vehicle Black Box', 'Which role fits him?', 'How can I contact him?'],
     intern: ['Rail Track AI', 'Skills & tech stack', 'How can I contact him?'],
     contact: ['Download CV', 'GitHub', 'Show me his projects'],
+    ai_projects: ['ResumeGenie AI', 'Rail Track AI', 'Vehicle Black Box'],
+    fullstack_projects: ['RYDEX', 'Vingo', 'MultiCart'],
+    iot_projects: ['Vehicle Black Box', 'Smart Room Automation', 'Which role fits him?'],
     phone: ['Email', 'LinkedIn', 'Download CV'],
     email: ['Phone number', 'LinkedIn', 'Download CV'],
     linkedin: ['Email', 'GitHub', 'Show me his projects'],
@@ -196,9 +206,8 @@
     }
     return 0;
   }
-  function bestEntry(q) {                        // best matching knowledge-base entry (or null)
-    var n = norm(q), best = null, bs = 0;
-    var core = n.split(' ').filter(function (t) { return t && STOP.indexOf(t) < 0 && VAGUE.indexOf(t) < 0; });
+  function scoreEntry(n, core) {                 // best knowledge-base entry for already-normalised text
+    var best = null, bs = 0;
     KB.forEach(function (e) {
       var s = 0;
       e.k.forEach(function (k) { if (k.indexOf(' ') >= 0 && n.indexOf(k) >= 0) s += 3; });
@@ -210,6 +219,31 @@
       if (s > bs) { bs = s; best = e; }
     });
     return best;
+  }
+  var SPEC = { blackbox: 1, rydex: 1, rg: 1, rail: 1, vingo: 1, mc: 1, vc: 1, dental: 1, agri: 1, pneu: 1, room: 1, robot: 1, nm: 1, csi: 1, best: 1, goal: 1, why: 1 };
+  var CATS = [
+    { id: 'iot_projects', w: ['iot', 'embedded', 'hardware', 'esp32', 'arduino', 'pcb', 'robotics', 'electronics'] },
+    { id: 'fullstack_projects', w: ['fullstack', 'web', 'mern', 'react', 'nextjs', 'website', 'frontend', 'backend'] },
+    { id: 'ai_projects', w: ['ai', 'ml', 'genai', 'llm', 'machine', 'deep', 'vision'] }
+  ];
+  function isProj(t) { return tokScore(t, 'projects') > 0 || tokScore(t, 'project') > 0; }
+  function catProject(n) {                       // "all ai project", "fullstack projects" (typos allowed)
+    var toks = n.replace(/full[\s-]+stack/g, 'fullstack').split(' ').filter(Boolean);
+    if (!toks.some(isProj)) return null;
+    for (var i = 0; i < CATS.length; i++) {
+      var hit = toks.some(function (t) { return CATS[i].w.some(function (w) { return tokScore(t, w) > 0; }); });
+      if (hit) return CATS[i].id;
+    }
+    return null;
+  }
+  function bestEntry(q) {
+    var n = norm(q);
+    var core = n.split(' ').filter(function (t) { return t && STOP.indexOf(t) < 0 && VAGUE.indexOf(t) < 0; });
+    var noProj = core.filter(function (t) { return !isProj(t); });
+    var b = (noProj.length && noProj.length < core.length && scoreEntry(noProj.join(' '), noProj)) || scoreEntry(n, core);
+    if (b && SPEC[b.id]) return b;               // a specific project / topic was named
+    var cp = catProject(n);
+    return cp ? byId[cp] : b;
   }
   function fill(t) { return String(t).replace(/\{PHONE\}/g, CFG.phone).replace(/\{EMAIL\}/g, EMAIL).replace(/\{LI\}/g, LI).replace(/\{GH\}/g, G).replace(/\{CV\}/g, CFG.cv); }
   function offlineReply(q) {
