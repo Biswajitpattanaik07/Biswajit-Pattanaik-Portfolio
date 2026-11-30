@@ -51,12 +51,12 @@
     { id: "edu", k: ["college name","university name","which college","what college","which university","name of college","name of university","institute","education","educational","degree","college","university","cgpa","btech","b.tech","study","studying","graduation","graduate","cutm","centurion","academic","academics","qualification","year","student","branch","ece","electronics","school","class 10","class 12"],
       a: "Biswajit’s education, in order:\n1. **Class 10:** Saraswati Sishu Vidya Mandir, Jatani (Odisha Board)\n2. **Class 12:** Royal College of Science and Technology, Bhubaneswar (CHSE Odisha)\n3. **B.Tech in ECE (Electronics & Communication Engineering):** Centurion University (CUTM), Bhubaneswar. Currently in 4th year, expected graduation **2027**, CGPA about **8.23**",
       m: "More about his education:\n- **ECE base:** why he mixes software and AI with embedded hardware\n- **Example:** the Vehicle Black Box that won IEEE Tech Spark 2.0\nWant to see his projects?" },
-    { id: "skills", k: ["skills","skill","tech","technology","technologies","stack","languages","language","tools","expertise","good at","programming","know","proficient","strengths","python","cpp","c++"],
+    { id: "skills", k: ["skills","skill","tech","technology","technologies","stack","languages","language","tools","expertise","good at","programming","know","proficient","strengths","python","cpp","c++","core","core skills","main skills","key skills","top skills"],
       a: "His main skills:\n- **Languages:** C++, Python, JavaScript, TypeScript, Java, C, SQL\n- **Web:** React, Next.js, Node.js, Express, Flask, Tailwind, REST APIs, Socket.IO\n- **Databases:** MongoDB, SQL\n- **AI/ML:** TensorFlow, Keras, TFLite, OpenCV, CNNs, Grad-CAM\n- **GenAI:** Groq/Llama, Gemini, LangChain, LangGraph, RAG, agents\n- **Cloud/DevOps:** AWS, Docker, CI/CD, Terraform (learning)\n- **Embedded:** ESP32, STM32, Raspberry Pi, KiCad",
       m: "Good to know:\n- **Level:** a mix of hands-on, studied and explored, not all expert level\n- **Strongest hands-on:** full-stack projects, computer vision, IoT prototypes\n- **Auth:** JWT, Google OAuth, OTP\nAsk about one area for more." },
     { id: "web", k: ["web","frontend","front-end","backend","back-end","fullstack","full-stack","react","next","nextjs","node","express","flask","javascript","typescript","tailwind","html","css","website"],
       a: "His web stack:\n- **Frontend:** React, Next.js, Vite, TypeScript, Tailwind CSS\n- **Backend:** Node.js, Express.js, Flask, REST APIs\n- **Real-time:** Socket.IO\n- **Projects:** RYDEX, Vingo, CartSphere/MultiCart, Virtual Courses (MERN)" },
-    { id: "ai", k: ["ai","ml","machine","learning","artificial","genai","llm","rag","langchain","tensorflow","keras","cnn","deep","neural","vision","computer vision","model","groq","gemini","prompt","classification","gradcam","grad-cam","embedding","embeddings","vector","agent","agents"],
+    { id: "ai", k: ["ai skills", "ai work", "ai projects", "ai and ml", "ai","ml","machine","learning","artificial","genai","llm","rag","langchain","tensorflow","keras","cnn","deep","neural","vision","computer vision","model","groq","gemini","prompt","classification","gradcam","grad-cam","embedding","embeddings","vector","agent","agents"],
       a: "His AI work:\n- **AI/ML:** TensorFlow, Keras, Scikit-learn, CNNs, transfer learning, OpenCV, TFLite, Grad-CAM\n- **Generative AI:** Groq/Llama, Gemini, prompt engineering, LangChain, LangGraph, RAG, AI agents\n- **Projects:** Vehicle Black Box, ResumeGenie AI, Rail Track Fault Detection, Dental Appointment AI, AgriVision AI, Pneumonia.AI" },
     { id: "iot", k: ["iot","embedded","esp32","arduino","stm32","raspberry","sensor","sensors","hardware","robotics","robot","mqtt","microcontroller","microcontrollers","pcb","kicad","electronics","buck","axion"],
       a: "IoT, embedded and electronics:\n- **Boards:** ESP32, ESP32-S3, STM32, Raspberry Pi, Arduino\n- **Sensors:** DHT11, PIR, MQ2, LDR\n- **Protocols:** UART, I2C, SPI, MQTT\n- **PCB design:** KiCad\n- **Built prototypes:** Vehicle Black Box, Smart Room Automation\n- **Concept stage:** ESP32 CSI presence detection, buck converter PCB, Axion robot controller" },
@@ -125,7 +125,13 @@
       m: "Best projects by role:\n- **Software:** RYDEX, MultiCart, Vingo\n- **AI/GenAI:** ResumeGenie, Rail Track AI\n- **Embedded/IoT:** Vehicle Black Box, Smart Room\nWhich role are you hiring for?" },
     { id: "why", k: ["why","special","unique","different","strong","should i hire","advantage","stand out"],
       a: "What stands out:\n- **Hardware + software:** ECE background with full-stack and AI skills\n- **Proof:** Vehicle Black Box won IEEE Tech Spark 2.0\n- **Complete projects:** auth, payments, real-time features\nAre you hiring for software, AI or embedded?" },
-    { id: "contact", k: ["contact","email","mail","reach","linkedin","connect","message","social","get in touch","talk","phone","call","phone number","mobile","whatsapp","contact number"],
+    { id: "phone", k: ["phone","phone number","contact number","mobile","mobile number","whatsapp","call","call him","telephone"],
+      a: "**Phone:**\n- {PHONE}\nWant his email or LinkedIn too?" },
+    { id: "email", k: ["email","mail","mail id","email id","gmail","e-mail","email address"],
+      a: "**Email:**\n- {EMAIL}\nWant his phone or LinkedIn too?" },
+    { id: "linkedin", k: ["linkedin","linked in","linkedin profile"],
+      a: "**LinkedIn:**\n- {LI}\nWant his email or GitHub too?" },
+    { id: "contact", k: ["contact","reach","connect","message","social","get in touch","talk"],
       a: "You can reach Biswajit here:\n- **Phone:** {PHONE}\n- **Email:** {EMAIL}\n- **LinkedIn:** {LI}\n- **GitHub:** {GH}" },
     { id: "cv", k: ["cv","resume","résumé","download"],
       a: "Download his CV:\n- **CV file:** {CV}\n- Also linked on the portfolio" },
@@ -140,6 +146,7 @@
     { id: "personal", k: ["age","old","birthday","married","hobby","hobbies","family","girlfriend","salary","religion","backlog","attendance","interview","interviews","percentage","marks","aadhaar","aadhar","pan card","passport","address","home address"],
       a: "I only share professional portfolio details, so I can't help with personal or ID information like that.\n- Ask me about his **projects**, **skills**, **education** or **goals**\n- For anything else, **email** him" }
   ];
+
 
   (function () {                                   // specific topics win ties over broad ones
     var broad = { about: 1, edu: 1, skills: 1, projects: 1, goal: 1, why: 1, exp: 1 };
@@ -165,6 +172,9 @@
     why: ['Vehicle Black Box', 'Which role fits him?', 'How can I contact him?'],
     intern: ['Rail Track AI', 'Skills & tech stack', 'How can I contact him?'],
     contact: ['Download CV', 'GitHub', 'Show me his projects'],
+    phone: ['Email', 'LinkedIn', 'Download CV'],
+    email: ['Phone number', 'LinkedIn', 'Download CV'],
+    linkedin: ['Email', 'GitHub', 'Show me his projects'],
     best: ['Vehicle Black Box', 'RYDEX', 'ResumeGenie AI']
   };
 
@@ -182,7 +192,7 @@
     if (k.length >= 4 && t.length >= 4) {
       var sh = Math.min(t.length, k.length), lg = Math.max(t.length, k.length);
       if ((t.indexOf(k) === 0 || k.indexOf(t) === 0) && (sh >= 5 || sh / lg >= 0.7)) return 2;
-      if (lev(t, k) <= (k.length > 6 ? 2 : 1)) return 1.5;
+      if (k.length >= 5 && t.length >= 5 && lev(t, k) <= (k.length > 6 ? 2 : 1)) return 1.5;
     }
     return 0;
   }
@@ -194,7 +204,7 @@
       e.k.forEach(function (k) { if (k.indexOf(' ') >= 0 && n.indexOf(k) >= 0) s += 3; });
       core.forEach(function (t) {
         var top = 0;
-        e.k.forEach(function (k) { if (k.indexOf(' ') < 0) top = Math.max(top, tokScore(t, k)); });
+        e.k.forEach(function (k) { if (k.indexOf(' ') < 0) { var sc = tokScore(t, k); if (sc) top = Math.max(top, sc + Math.min(k.length, 12) / 100); } });   // longer, more specific keywords win ties
         s += top;
       });
       if (s > bs) { bs = s; best = e; }
