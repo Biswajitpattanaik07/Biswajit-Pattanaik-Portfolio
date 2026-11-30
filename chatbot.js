@@ -147,7 +147,7 @@
       a: "**Location:**\n- Based in Odisha, India\n- Studying in Bhubaneswar" },
     { id: "best", k: ["best project","favourite","favorite","strongest","top project","proud","most complex","flagship"],
       a: "The best project depends on the role:\n- **Hardware + AI:** Vehicle Black Box (IEEE Tech Spark 2.0 winner)\n- **Full-stack:** RYDEX\n- **GenAI:** ResumeGenie AI\n- **Computer vision:** Rail Track Fault Detection\nWhich area interests you?" },
-    { id: "regno", k: ["registration","registration number","regd","reg no","regd no","roll number","roll no","enrollment","enrolment","student id","university id"],
+    { id: "regno", k: ["regno", "college regno", "college reg no", "college registration", "college registration number", "college id", "college roll number", "university regno", "registration no", "registration","registration number","regd","reg no","regd no","roll number","roll no","enrollment","enrolment","student id","university id"],
       a: "**University registration number (CUTM):**\n- 230301130003" },
     { id: "personal", k: ["age","old","birthday","married","hobby","hobbies","family","girlfriend","salary","religion","backlog","attendance","interview","interviews","percentage","marks","aadhaar","aadhar","pan card","passport","address","home address"],
       a: "I only share professional portfolio details, so I can't help with personal or ID information like that.\n- Ask me about his **projects**, **skills**, **education** or **goals**\n- For anything else, **email** him" }
