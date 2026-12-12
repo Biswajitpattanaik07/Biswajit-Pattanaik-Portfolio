@@ -140,6 +140,8 @@
       a: "**Email:**\n- {EMAIL}\nWant his phone or LinkedIn too?" },
     { id: "linkedin", k: ["linkedin","linked in","linkedin profile"],
       a: "**LinkedIn:**\n- {LI}\nWant his email or GitHub too?" },
+    { id: "hire", k: ["hire him","hiring him","how to hire","hire biswajit","hire","work with him","work together","recruit him","freelance"],
+      a: "Interested in working with Biswajit?\n- **Open to:** internships, entry-level roles and freelance work\n- **Email:** {EMAIL}\n- **Phone:** {PHONE}\n- **LinkedIn:** {LI}\n- **CV:** {CV}\nWhich role are you hiring for: software, AI or embedded?" },
     { id: "contact", k: ["contact","reach","connect","message","social","get in touch","talk"],
       a: "You can reach Biswajit here:\n- **Phone:** {PHONE}\n- **Email:** {EMAIL}\n- **LinkedIn:** {LI}\n- **GitHub:** {GH}" },
     { id: "cv", k: ["cv","resume","résumé","download"],
@@ -183,6 +185,7 @@
     why: ['Vehicle Black Box', 'Which role fits him?', 'How can I contact him?'],
     intern: ['Rail Track AI', 'Skills & tech stack', 'How can I contact him?'],
     contact: ['Download CV', 'GitHub', 'Show me his projects'],
+    hire: ['Download CV', 'Show me his projects', 'Which role fits him?'],
     ai_projects: ['CortexAI', 'ResumeGenie AI', 'Rail Track AI'],
     fullstack_projects: ['CortexAI', 'RYDEX', 'Vingo'],
     iot_projects: ['Vehicle Black Box', 'Smart Room Automation', 'Which role fits him?'],
@@ -224,7 +227,7 @@
     });
     return best;
   }
-  var SPEC = { blackbox: 1, rydex: 1, rg: 1, rail: 1, cortex: 1, vingo: 1, mc: 1, vc: 1, dental: 1, agri: 1, pneu: 1, room: 1, robot: 1, nm: 1, csi: 1, best: 1, goal: 1, why: 1 };
+  var SPEC = { blackbox: 1, rydex: 1, rg: 1, rail: 1, cortex: 1, vingo: 1, mc: 1, vc: 1, dental: 1, agri: 1, pneu: 1, room: 1, robot: 1, nm: 1, csi: 1, best: 1, goal: 1, why: 1, hire: 1 };
   var CATS = [
     { id: 'iot_projects', w: ['iot', 'embedded', 'hardware', 'esp32', 'arduino', 'pcb', 'robotics', 'electronics'] },
     { id: 'fullstack_projects', w: ['fullstack', 'web', 'mern', 'react', 'nextjs', 'website', 'frontend', 'backend'] },
@@ -325,7 +328,8 @@
     '#bwcChips button{border:1px solid rgba(0,242,96,.35);background:rgba(0,242,96,.06);color:#c9ffe0;border-radius:99px;padding:8px 13px;font-size:13px;cursor:pointer;min-height:36px;-webkit-tap-highlight-color:transparent;transition:.15s}',
     '#bwcChips button:hover{background:rgba(0,242,96,.16)}',
     '#bwcForm{flex:none;display:flex;align-items:flex-end;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#0b1118}',
-    '#bwcIn{flex:1;min-width:0;resize:none;border:1px solid var(--line);background:#0f1620;color:var(--fg);border-radius:14px;padding:11px 13px;font-size:16px;line-height:1.35;font-family:inherit;max-height:110px;outline:none;-webkit-appearance:none}',
+    '#bwcIn{flex:1;min-width:0;resize:none;border:1px solid var(--line);background:#0f1620;color:var(--fg);border-radius:14px;padding:11px 13px;font-size:16px;line-height:1.35;font-family:inherit;max-height:110px;outline:none;-webkit-appearance:none;scrollbar-width:none}',
+    '#bwcIn::-webkit-scrollbar{display:none}',
     '#bwcIn:focus{border-color:rgba(0,242,96,.55);box-shadow:0 0 0 3px rgba(0,242,96,.12)}#bwcIn::placeholder{color:#5d6b79}',
     '#bwcSend{flex:none;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:linear-gradient(135deg,var(--b),var(--a));-webkit-tap-highlight-color:transparent;transition:opacity .15s,transform .15s}',
     '#bwcSend:disabled{opacity:.4;cursor:not-allowed}#bwcSend:not(:disabled):hover{transform:scale(1.06)}#bwcSend svg{width:20px;height:20px;fill:none;stroke:#04100a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}',
