@@ -3,69 +3,56 @@
   window.__plMounted = true;
 
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MIN_MS = reduce ? 400 : 2200;   // time to charge the chip
-  var MAX_MS = 6000;                  // failsafe for slow assets
-  var HOLD_MS = reduce ? 700 : 1700;  // time the name stays
+  var MAX_MS = 7000;                  // failsafe for slow assets
+  var HOLD_MS = reduce ? 700 : 1600;  // time the name stays
   var NAME = 'Biswajit Pattanaik';
-  var ROLE = 'Full-Stack & Embedded Engineer';
+  var LINES = [
+    '$ ssh guest@biswajit.dev',
+    '[ OK ] loading full-stack modules',
+    '[ OK ] flashing embedded firmware',
+    '[ OK ] training AI / ML models',
+    '[ OK ] starting DevOps pipeline',
+    '$ ./portfolio --launch'
+  ];
 
   var css = `
   html.pl-lock, html.pl-lock body { overflow: hidden !important; }
   html:root #preloader.pl { position: fixed; inset: 0; z-index: 99999; overflow: hidden;
-    background: #050914 !important; color: #fff; font-family: 'Inter', system-ui, sans-serif;
-    transition: opacity .7s ease, transform .8s cubic-bezier(.7,0,.3,1), filter .7s; }
-  html:root #preloader.pl.pl-done { opacity: 0; transform: scale(1.6); filter: blur(12px); pointer-events: none; }
-  #preloader svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; transition: opacity .8s; }
-  #preloader path { stroke-width: 1.5; }
-  #preloader .pl-trace { stroke: #2563eb; stroke-dasharray: 1; stroke-dashoffset: 1; }
-  #preloader .pl-pulse { stroke: #67e8f9; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .07 2;
-    filter: drop-shadow(0 0 5px #22d3ee); animation: pl-flow 1.4s linear infinite; }
-  @keyframes pl-flow { from { stroke-dashoffset: .07; } to { stroke-dashoffset: -1; } }
-  #preloader .pl-chip, #preloader .pl-id { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
-  #preloader .pl-chip { display: grid; place-items: center; box-sizing: border-box; border-radius: 18px;
-    background: #0b1224; border: 1px solid #2563eb; font-size: 36px; font-weight: 600;
-    font-variant-numeric: tabular-nums; transition: opacity .4s, scale .5s; }
-  #preloader .pl-id { width: 92%; text-align: center; }
-  #preloader .pl-name { font-size: clamp(36px,8vw,100px); font-weight: 800; letter-spacing: -.045em; line-height: 1.05;
-    background: linear-gradient(90deg, #fff, #67e8f9, #818cf8); -webkit-background-clip: text; background-clip: text;
-    color: transparent; clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.7,0,.2,1) .25s; }
-  #preloader .pl-role { margin-top: 14px; font-size: clamp(14px,2vw,20px); color: #a5b4cf;
-    opacity: 0; transition: opacity .6s ease .8s; }
-  #preloader.pl-on svg { opacity: .22; }
-  #preloader.pl-on .pl-chip { opacity: 0; scale: 3; }
-  #preloader.pl-on .pl-name { clip-path: inset(0 0 0 0); }
-  #preloader.pl-on .pl-role { opacity: 1; }
+    background: #020805 !important; color: #3dff8b; font-family: ui-monospace, 'JetBrains Mono', Consolas, monospace;
+    text-shadow: 0 0 8px rgba(61,255,139,.6); }
+  #preloader canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .22; }
+  #preloader::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,.35) 2px 4px); }
+  #preloader .pl-term { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(560px,88vw);
+    font-size: clamp(12px,3.4vw,16px); line-height: 2; }
+  #preloader .pl-log { white-space: pre-wrap; min-height: 12em; }
+  #preloader .pl-log::after { content: '█'; animation: pl-blink .8s steps(1) infinite; }
+  #preloader .pl-bar { margin-top: 16px; white-space: pre; }
+  #preloader .pl-win { position: absolute; inset: 0; display: none; place-content: center; text-align: center; padding: 0 16px; }
+  #preloader .pl-ok { font-size: 14px; }
+  #preloader .pl-name { position: relative; margin-top: 10px; color: #fff; font-weight: 700;
+    font-size: clamp(30px,7vw,84px); line-height: 1.1; animation: pl-glitch .7s steps(2) 2; }
+  #preloader .pl-role { margin-top: 14px; font-size: clamp(13px,2vw,18px); }
+  #preloader.pl-on .pl-term { display: none; }
+  #preloader.pl-on .pl-win { display: grid; }
+  html:root #preloader.pl.pl-done { animation: pl-off .65s ease-in forwards; pointer-events: none; }
+  @keyframes pl-blink { 50% { opacity: 0; } }
+  @keyframes pl-glitch {
+    0%,100% { translate: 0; text-shadow: 0 0 12px #3dff8b; }
+    25% { translate: -6px 1px; text-shadow: 7px 0 #ff2d6f, -7px 0 #22d3ee; }
+    75% { translate: 5px -2px; text-shadow: -6px 0 #ff2d6f, 6px 0 #22d3ee; } }
+  @keyframes pl-off {
+    40% { transform: scaleY(.006); filter: brightness(8); opacity: 1; }
+    100% { transform: scale(0,.006); filter: brightness(8); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    #preloader .pl-pulse { display: none; }
-    #preloader * { transition: none !important; }
-    html:root #preloader.pl.pl-done { transform: none; filter: none; }
+    #preloader canvas { display: none; }
+    #preloader *, #preloader *::after { animation: none !important; }
+    html:root #preloader.pl.pl-done { animation: none; opacity: 0; transition: opacity .4s; }
   }`;
 
   var style = document.createElement('style');
   style.textContent = css;
   (document.head || document.documentElement).appendChild(style);
-
-  // circuit traces: from the screen edges into the chip
-  var w = window.innerWidth, h = window.innerHeight;
-  var size = Math.min(170, w * 0.4), gap = size / 8, traces = '', pulses = '';
-  [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d, side) {
-    for (var i = 0; i < 6; i++) {
-      var k = i - 2.5, px = -d[1], py = d[0];
-      var x0 = w / 2 + d[0] * size / 2 + px * k * gap;
-      var y0 = h / 2 + d[1] * size / 2 + py * k * gap;
-      var run = 16 + (2.5 - Math.abs(k)) * 14, spread = k * (d[0] ? h : w) / 16;
-      var x1 = x0 + d[0] * run, y1 = y0 + d[1] * run;
-      var x2 = x1 + d[0] * Math.abs(spread) + px * spread;
-      var y2 = y1 + d[1] * Math.abs(spread) + py * spread;
-      var x3 = d[0] ? (d[0] > 0 ? Math.max(w, x2) : Math.min(0, x2)) : x2;
-      var y3 = d[1] ? (d[1] > 0 ? Math.max(h, y2) : Math.min(0, y2)) : y2;
-      var path = 'M' + x3 + ' ' + y3 + 'L' + x2 + ' ' + y2 + 'L' + x1 + ' ' + y1 + 'L' + x0 + ' ' + y0;
-      traces += '<path class="pl-trace" pathLength="1" d="' + path + '"/>';
-      if (i % 2 === side % 2) {
-        pulses += '<path class="pl-pulse" pathLength="1" style="animation-delay:-' + (i * 0.37 + side * 0.21) + 's" d="' + path + '"/>';
-      }
-    }
-  });
 
   var root = document.createElement('div');
   root.id = 'preloader';
@@ -73,35 +60,55 @@
   root.setAttribute('role', 'status');
   root.setAttribute('aria-label', 'Loading ' + NAME + '’s portfolio');
   root.innerHTML =
-    '<svg aria-hidden="true">' + traces + pulses + '</svg>' +
-    '<div class="pl-chip" aria-hidden="true" style="width:' + size + 'px;height:' + size + 'px">0%</div>' +
-    '<div class="pl-id" aria-hidden="true"><div class="pl-name">' + NAME + '</div>' +
-    '<div class="pl-role">' + ROLE.replace('&', '&amp;') + '</div></div>';
+    '<canvas aria-hidden="true"></canvas>' +
+    '<div class="pl-term" aria-hidden="true"><div class="pl-log"></div><div class="pl-bar"></div></div>' +
+    '<div class="pl-win" aria-hidden="true"><div class="pl-ok">ACCESS GRANTED</div>' +
+    '<div class="pl-name">' + NAME + '</div>' +
+    '<div class="pl-role">&gt; Full-Stack &amp; Embedded Engineer</div></div>';
   (document.body || document.documentElement).appendChild(root);
   document.documentElement.classList.add('pl-lock');
 
-  var chip = root.querySelector('.pl-chip');
-  var lines = root.querySelectorAll('.pl-trace');
-  var start = performance.now();
+  var log = root.querySelector('.pl-log');
+  var bar = root.querySelector('.pl-bar');
+  var text = LINES.join('\n');
   var loaded = document.readyState === 'complete';
-  var done = false, timer;
+  var done = false, shown = 0, timer, rain;
+  var start = performance.now();
   window.addEventListener('load', function () { loaded = true; });
 
-  function tick(now) {
-    if (done) return;
-    var t = Math.max(0, now - start);
-    var f = Math.min(1, t / MIN_MS);
-    var p = 1 - Math.pow(1 - f, 2);
+  // falling code in the background
+  var cv = root.querySelector('canvas'), g = cv.getContext('2d');
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  var drops = [];
+  for (var c = 0; c < cv.width / 16; c++) drops.push(Math.random() * cv.height / 16);
+  if (!reduce) rain = setInterval(function () {
+    g.fillStyle = 'rgba(2,8,5,.15)';
+    g.fillRect(0, 0, cv.width, cv.height);
+    g.fillStyle = '#3dff8b';
+    g.font = '14px monospace';
+    drops.forEach(function (y, i) {
+      g.fillText(Math.random() < .5 ? '0' : '1', i * 16, y * 16);
+      drops[i] = y * 16 > cv.height && Math.random() > .95 ? 0 : y + 1;
+    });
+  }, 55);
+
+  function type() {
+    var t = performance.now() - start;
+    shown = reduce ? text.length : Math.min(text.length, shown + 3);
+    log.textContent = text.slice(0, shown);
+    var p = shown / text.length;
     if (!loaded && t < MAX_MS) p = Math.min(p, 0.9);
-    chip.textContent = Math.floor(p * 100) + '%';
-    chip.style.boxShadow = '0 0 ' + p * 90 + 'px rgba(34,211,238,' + p * 0.6 + ')';
-    for (var i = 0; i < lines.length; i++) lines[i].style.strokeDashoffset = 1 - p;
+    var n = Math.floor(p * 20);
+    bar.textContent = '[' + '#'.repeat(n) + '.'.repeat(20 - n) + '] ' + Math.floor(p * 100) + '%';
     if (p >= 1) {
-      root.classList.add('pl-on');
-      timer = setTimeout(finish, HOLD_MS);
+      timer = setTimeout(function () {
+        root.classList.add('pl-on');
+        timer = setTimeout(finish, HOLD_MS);
+      }, 300);
       return;
     }
-    requestAnimationFrame(tick);
+    // pause briefly at the end of each line
+    timer = setTimeout(type, text[shown - 1] === '\n' ? 180 : 30);
   }
 
   function finish() {
@@ -114,14 +121,15 @@
       if (typeof window.initPortfolioAnimations === 'function') window.initPortfolioAnimations();
     }, 350);
     setTimeout(function () {
+      clearInterval(rain);
       root.remove();
       style.remove();
       document.documentElement.classList.remove('pl-lock');
-    }, 850);
+    }, 700);
   }
 
   function onKey(e) { if (e.key === 'Escape') finish(); }
   root.addEventListener('click', finish);  // tap anywhere to skip
   document.addEventListener('keydown', onKey);
-  requestAnimationFrame(tick);
+  type();
 })();
