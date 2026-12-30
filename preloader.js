@@ -4,7 +4,7 @@
 
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var MAX_MS = 7000;                  // failsafe for slow assets
-  var HOLD_MS = reduce ? 700 : 2000;  // time the name stays
+  var HOLD_MS = reduce ? 700 : 3200;  // time the name stays
   var NAME = 'Biswajit Pattanaik';
   var LINES = [
     '$ ssh guest@biswajit.dev',
@@ -119,7 +119,7 @@
     if (p >= 1) {
       timer = setTimeout(function () {
         root.classList.add('pl-on');
-        decode();
+        assemble();
         timer = setTimeout(finish, HOLD_MS);
       }, 300);
       return;
@@ -128,17 +128,55 @@
     timer = setTimeout(type, text[shown - 1] === '\n' ? 180 : 30);
   }
 
-  // scrambled characters settle into the name, left to right
-  function decode() {
+  // code particles fly in to form the name and dodge the pointer
+  var mx = -999, my = -999, frame;
+  root.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; });
+  function assemble() {
     if (reduce) return;
-    var el = root.querySelector('.pl-name'), set = '01#$%&<>/*+=', step = 0;
-    var id = setInterval(function () {
-      el.textContent = NAME.split('').map(function (ch, i) {
-        return ch === ' ' || i < step ? ch : set[Math.floor(Math.random() * set.length)];
-      }).join('');
-      step += 0.7;
-      if (step > NAME.length) { el.textContent = NAME; clearInterval(id); }
-    }, 35);
+    var W = window.innerWidth, H = window.innerHeight;
+    var el = root.querySelector('.pl-name');
+    var lines = W < 600 ? NAME.split(' ') : [NAME];
+    var off = document.createElement('canvas'), o = off.getContext('2d');
+    off.width = W; off.height = H;
+    o.font = '700 100px monospace';
+    var widest = Math.max.apply(null, lines.map(function (l) { return o.measureText(l).width; }));
+    var fs = Math.min(110, 100 * W * 0.9 / widest);
+    el.style.fontSize = fs + 'px';
+    el.style.animation = 'none';
+    el.style.color = 'transparent';
+    el.style.textShadow = 'none';
+    el.innerHTML = lines.join('<br>');
+    var box = el.getBoundingClientRect(), base = root.getBoundingClientRect();
+    o.font = '700 ' + fs + 'px monospace';
+    o.textAlign = 'center';
+    o.textBaseline = 'middle';
+    lines.forEach(function (l, i) { o.fillText(l, W / 2, box.top - base.top + fs * 1.1 * (i + .5)); });
+
+    var data = o.getImageData(0, 0, W, H).data, dots = [], step = W < 600 ? 3 : 4;
+    for (var y = 0; y < H; y += step) {
+      for (var x = 0; x < W; x += step) {
+        if (data[(y * W + x) * 4 + 3] > 128) {
+          dots.push({ x: Math.random() * W, y: Math.random() * H, tx: x, ty: y, vx: 0, vy: 0 });
+        }
+      }
+    }
+    var fx = document.createElement('canvas'), g = fx.getContext('2d');
+    fx.width = W; fx.height = H;
+    root.appendChild(fx);
+    fx.style.cssText = 'opacity:1;pointer-events:none';
+    (function draw() {
+      g.clearRect(0, 0, W, H);
+      dots.forEach(function (d) {
+        var dx = d.x - mx, dy = d.y - my, r = Math.hypot(dx, dy);
+        if (r < 70 && r > 0) { d.vx += dx / r * 3; d.vy += dy / r * 3; }
+        d.vx = (d.vx + (d.tx - d.x) * .025) * .82;
+        d.vy = (d.vy + (d.ty - d.y) * .025) * .82;
+        d.x += d.vx; d.y += d.vy;
+        g.fillStyle = Math.abs(d.vx) + Math.abs(d.vy) > 2 ? '#3dff8b' : '#fff';
+        g.fillRect(d.x, d.y, step - 1, step - 1);
+      });
+      frame = requestAnimationFrame(draw);
+    })();
   }
 
   function finish() {
@@ -152,6 +190,7 @@
     }, 350);
     setTimeout(function () {
       clearInterval(rain);
+      cancelAnimationFrame(frame);
       root.remove();
       style.remove();
       document.documentElement.classList.remove('pl-lock');
