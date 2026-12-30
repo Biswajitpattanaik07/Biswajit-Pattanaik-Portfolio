@@ -4,7 +4,7 @@
 
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var MAX_MS = 7000;                  // failsafe for slow assets
-  var HOLD_MS = reduce ? 700 : 1600;  // time the name stays
+  var HOLD_MS = reduce ? 700 : 2000;  // time the name stays
   var NAME = 'Biswajit Pattanaik';
   var LINES = [
     '$ ssh guest@biswajit.dev',
@@ -36,6 +36,22 @@
   #preloader.pl-on .pl-term { display: none; }
   #preloader.pl-on .pl-win { display: grid; }
   html:root #preloader.pl.pl-done { animation: pl-off .65s ease-in forwards; pointer-events: none; }
+  #preloader .pl-term { animation: pl-on .5s ease-out, pl-jolt 1.8s steps(1) .6s infinite; }
+  #preloader .pl-scan { position: absolute; left: 0; top: 0; width: 100%; height: 18vh; pointer-events: none;
+    background: linear-gradient(transparent, rgba(61,255,139,.16), transparent); animation: pl-scan 2.2s linear infinite; }
+  #preloader .pl-ring { position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px;
+    border: 2px solid #3dff8b; border-radius: 50%; opacity: 0; box-shadow: 0 0 20px #3dff8b; }
+  #preloader.pl-on .pl-ring { animation: pl-ring 1.2s ease-out; }
+  #preloader.pl-on .pl-ring + .pl-ring { animation-delay: .2s; }
+  #preloader.pl-on { animation: pl-shake .4s steps(2); }
+  #preloader.pl-on .pl-ok { animation: pl-blink .25s steps(1) 4; }
+  #preloader.pl-on .pl-role { animation: pl-type .8s steps(32) .5s both; }
+  @keyframes pl-on { from { transform: scaleY(.01); filter: brightness(6); } }
+  @keyframes pl-jolt { 8% { transform: translateX(-4px) skewX(3deg); } 12% { transform: none; } }
+  @keyframes pl-scan { from { transform: translateY(-20vh); } to { transform: translateY(110vh); } }
+  @keyframes pl-ring { from { opacity: 1; } to { opacity: 0; transform: scale(18); } }
+  @keyframes pl-shake { 25% { transform: translate(-8px,4px); } 50% { transform: translate(7px,-5px); } 75% { transform: translate(-4px,-2px); } }
+  @keyframes pl-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes pl-blink { 50% { opacity: 0; } }
   @keyframes pl-glitch {
     0%,100% { translate: 0; text-shadow: 0 0 12px #3dff8b; }
@@ -45,9 +61,9 @@
     40% { transform: scaleY(.006); filter: brightness(8); opacity: 1; }
     100% { transform: scale(0,.006); filter: brightness(8); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    #preloader canvas { display: none; }
+    #preloader canvas, #preloader .pl-scan, #preloader .pl-ring { display: none; }
     #preloader *, #preloader *::after { animation: none !important; }
-    html:root #preloader.pl.pl-done { animation: none; opacity: 0; transition: opacity .4s; }
+    html:root #preloader.pl.pl-done { animation: none !important; opacity: 0; transition: opacity .4s; }
   }`;
 
   var style = document.createElement('style');
@@ -60,7 +76,7 @@
   root.setAttribute('role', 'status');
   root.setAttribute('aria-label', 'Loading ' + NAME + '’s portfolio');
   root.innerHTML =
-    '<canvas aria-hidden="true"></canvas>' +
+    '<canvas aria-hidden="true"></canvas><div class="pl-scan"></div><div class="pl-ring"></div><div class="pl-ring"></div>' +
     '<div class="pl-term" aria-hidden="true"><div class="pl-log"></div><div class="pl-bar"></div></div>' +
     '<div class="pl-win" aria-hidden="true"><div class="pl-ok">ACCESS GRANTED</div>' +
     '<div class="pl-name">' + NAME + '</div>' +
@@ -103,12 +119,26 @@
     if (p >= 1) {
       timer = setTimeout(function () {
         root.classList.add('pl-on');
+        decode();
         timer = setTimeout(finish, HOLD_MS);
       }, 300);
       return;
     }
     // pause briefly at the end of each line
     timer = setTimeout(type, text[shown - 1] === '\n' ? 180 : 30);
+  }
+
+  // scrambled characters settle into the name, left to right
+  function decode() {
+    if (reduce) return;
+    var el = root.querySelector('.pl-name'), set = '01#$%&<>/*+=', step = 0;
+    var id = setInterval(function () {
+      el.textContent = NAME.split('').map(function (ch, i) {
+        return ch === ' ' || i < step ? ch : set[Math.floor(Math.random() * set.length)];
+      }).join('');
+      step += 0.7;
+      if (step > NAME.length) { el.textContent = NAME; clearInterval(id); }
+    }, 35);
   }
 
   function finish() {
